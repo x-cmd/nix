@@ -28,11 +28,17 @@ stdenv.mkDerivation {
     name = "token-actuary-0.1.2.tar.xz";
   });
 
+  # 自己解包：nix 默认的 unpackPhase 要求解出来有目录，单文件 tarball 会被判失败
+  unpackPhase = ''
+    mkdir -p unpack
+    tar -xf $src -C unpack
+  '';
+
   installPhase = ''
     mkdir -p $out/bin
-    # 解包后 cwd 就是 source root（顶层目录已被吃掉）⇒ 用 find 找，别写死路径
-    exe=$(find . -type f -name "token-actuary*" ! -name '._*' | head -1)
-    [ -n "$exe" ] || exe=$(find . -type f -perm -u+x ! -name '._*' | head -1)
+    # 三种上游布局都认（bin/<名> / <目录>/<名> / <名>）
+    exe=$(find unpack -type f -name "token-actuary*" ! -name '._*' | head -1)
+    [ -n "$exe" ] || exe=$(find unpack -type f -perm -u+x ! -name '._*' | head -1)
     cp "$exe" $out/bin/token-actuary
     chmod +x $out/bin/token-actuary
   '';
