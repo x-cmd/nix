@@ -24,15 +24,15 @@
         in {
           zhhz = {
             type = "app";
-            program = "${flake.zhhz.bin}/zhhz";
+            program = "${flake.zhhz}/bin/zhhz";
           };
           spinip = {
             type = "app";
-            program = "${flake.spinip.bin}/spinip";
+            program = "${flake.spinip}/bin/spinip";
           };
           token-actuary = {
             type = "app";
-            program = "${flake.token-actuary.bin}/token-actuary";
+            program = "${flake.token-actuary}/bin/token-actuary";
           };
         });
     };
