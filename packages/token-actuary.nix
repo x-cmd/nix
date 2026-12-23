@@ -1,10 +1,4 @@
-{
-  description = "Audit LLM API tokens and usage — reports what each token costs and where it is spent.";
-  homepage = "https://github.com/ljh-sh/token-actuary";
-  license = "Apache-2.0";
-  version = "0.1.2";
-}
-
+{ stdenv, fetchurl }:
 let
   # 每个平台一份资产：nix 按 stdenv.hostPlatform.system 选
   srcs = {
@@ -41,6 +35,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
+    description = "Audit LLM API tokens and usage — reports what each token costs and where it is spent.";
     homepage = "https://github.com/ljh-sh/token-actuary";
     license = "Apache-2.0";
   };

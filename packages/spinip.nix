@@ -1,10 +1,4 @@
-{
-  description = "Speed-pin the fastest edge IPs to your /etc/hosts — a zero-daemon Zig CLI.";
-  homepage = "https://github.com/spinip/spinip";
-  license = "MIT";
-  version = "0.3.0";
-}
-
+{ stdenv, fetchurl }:
 let
   # 每个平台一份资产：nix 按 stdenv.hostPlatform.system 选
   srcs = {
@@ -41,6 +35,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
+    description = "Speed-pin the fastest edge IPs to your /etc/hosts — a zero-daemon Zig CLI.";
     homepage = "https://github.com/spinip/spinip";
     license = "MIT";
   };

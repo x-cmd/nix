@@ -1,10 +1,4 @@
-{
-  description = "Self-contained Simplified/Traditional Chinese converter — a pure-Rust OpenCC reimplementation.";
-  homepage = "https://github.com/ljh-sh/zhhz";
-  license = "Apache-2.0";
-  version = "0.8.4";
-}
-
+{ stdenv, fetchurl }:
 let
   # 每个平台一份资产：nix 按 stdenv.hostPlatform.system 选
   srcs = {
@@ -41,6 +35,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
+    description = "Self-contained Simplified/Traditional Chinese converter — a pure-Rust OpenCC reimplementation.";
     homepage = "https://github.com/ljh-sh/zhhz";
     license = "Apache-2.0";
   };
