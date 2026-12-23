@@ -30,7 +30,10 @@ stdenv.mkDerivation {
 
   installPhase = ''
     mkdir -p $out/bin
-    cp token-actuary-* $out/bin/token-actuary
+    # 解包后 cwd 就是 source root（顶层目录已被吃掉）⇒ 用 find 找，别写死路径
+    exe=$(find . -type f -name "token-actuary*" ! -name '._*' | head -1)
+    [ -n "$exe" ] || exe=$(find . -type f -perm -u+x ! -name '._*' | head -1)
+    cp "$exe" $out/bin/token-actuary
     chmod +x $out/bin/token-actuary
   '';
 

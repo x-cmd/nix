@@ -30,7 +30,10 @@ stdenv.mkDerivation {
 
   installPhase = ''
     mkdir -p $out/bin
-    cp spinip-*/spinip $out/bin/
+    # 解包后 cwd 就是 source root（顶层目录已被吃掉）⇒ 用 find 找，别写死路径
+    exe=$(find . -type f -name "spinip" ! -name '._*' | head -1)
+    [ -n "$exe" ] || exe=$(find . -type f -perm -u+x ! -name '._*' | head -1)
+    cp "$exe" $out/bin/spinip
     chmod +x $out/bin/spinip
   '';
 
