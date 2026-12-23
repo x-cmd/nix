@@ -25,7 +25,7 @@ stdenv.mkDerivation {
   version = "0.3.0";
 
   src = fetchurl (srcs.${stdenv.hostPlatform.system} // {
-    name = "${pname}-${version}.tar.xz";
+    name = "spinip-0.3.0.tar.xz";
   });
 
   installPhase = ''

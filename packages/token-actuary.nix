@@ -25,7 +25,7 @@ stdenv.mkDerivation {
   version = "0.1.2";
 
   src = fetchurl (srcs.${stdenv.hostPlatform.system} // {
-    name = "${pname}-${version}.tar.xz";
+    name = "token-actuary-0.1.2.tar.xz";
   });
 
   installPhase = ''

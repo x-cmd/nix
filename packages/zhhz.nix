@@ -25,7 +25,7 @@ stdenv.mkDerivation {
   version = "0.8.4";
 
   src = fetchurl (srcs.${stdenv.hostPlatform.system} // {
-    name = "${pname}-${version}.tar.xz";
+    name = "zhhz-0.8.4.tar.xz";
   });
 
   installPhase = ''
