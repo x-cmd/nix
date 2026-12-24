@@ -32,10 +32,10 @@ jobs:
               export PATH=/nix/var/nix/profiles/default/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
-              nix build .#packages.x86_64-linux.spinip --print-build-logs
-              nix build .#packages.x86_64-linux.token-actuary --print-build-logs
-              nix run .#apps.x86_64-linux.spinip -- --version
-              nix run .#apps.x86_64-linux.token-actuary -- --version
+              nix build "path:/repo#packages.x86_64-linux.spinip" --print-build-logs
+              nix build "path:/repo#packages.x86_64-linux.token-actuary" --print-build-logs
+              nix run "path:/repo#apps.x86_64-linux.spinip" -- --version
+              nix run "path:/repo#apps.x86_64-linux.token-actuary" -- --version
             '
 
   linux-arm64:
@@ -63,6 +63,6 @@ jobs:
               export PATH=/nix/var/nix/profiles/default/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
-              nix build .#packages.aarch64-linux.spinip --print-build-logs
-              nix run .#apps.aarch64-linux.spinip -- --version
+              nix build "path:/repo#packages.aarch64-linux.spinip" --print-build-logs
+              nix run "path:/repo#apps.aarch64-linux.spinip" -- --version
             '
