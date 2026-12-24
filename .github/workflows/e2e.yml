@@ -23,12 +23,12 @@ jobs:
             public.ecr.aws/docker/library/debian:12 bash -e -c '
               apt-get update -qq
               apt-get install -y -qq curl xz-utils ca-certificates git bash
-              export NIX_INSTALL_DIR=/nix
+              # 不用 installer（它在容器里要 pty）⇒ 直接摊官方二进制
               export NIX_CONFIG="build-users-group ="
               mkdir -p /nix
-              curl -L https://nixos.org/nix/install -o /tmp/nix-install.sh
-              sh /tmp/nix-install.sh --no-daemon --yes >/tmp/nix-install.log 2>&1
-              export PATH=/nix/var/nix/profiles/default/bin:$PATH
+              curl -L https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-x86_64-linux.tar.xz \
+                | tar xJ --strip-components=1 -C /nix
+              export PATH=/nix/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
               nix build .#packages.x86_64-linux.spinip --print-build-logs
@@ -53,12 +53,12 @@ jobs:
             public.ecr.aws/docker/library/debian:12 bash -e -c '
               apt-get update -qq
               apt-get install -y -qq curl xz-utils ca-certificates git bash
-              export NIX_INSTALL_DIR=/nix
+              # 不用 installer（它在容器里要 pty）⇒ 直接摊官方二进制
               export NIX_CONFIG="build-users-group ="
               mkdir -p /nix
-              curl -L https://nixos.org/nix/install -o /tmp/nix-install.sh
-              sh /tmp/nix-install.sh --no-daemon --yes >/tmp/nix-install.log 2>&1
-              export PATH=/nix/var/nix/profiles/default/bin:$PATH
+              curl -L https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-aarch64-linux.tar.xz \
+                | tar xJ --strip-components=1 -C /nix
+              export PATH=/nix/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
               nix build .#packages.aarch64-linux.spinip --print-build-logs
