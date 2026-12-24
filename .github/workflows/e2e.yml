@@ -22,14 +22,14 @@ jobs:
           docker run --rm -v "$PWD:/repo" -w /repo \
             public.ecr.aws/docker/library/debian:12 bash -e -c '
               apt-get update -qq
-              apt-get install -y -qq curl xz-utils ca-certificates git bash
+              apt-get install -y -qq curl xz-utils ca-certificates git bash util-linux
               # 不用 installer（它在容器里要 pty）⇒ 直接摊官方二进制
               export NIX_CONFIG="build-users-group ="
               mkdir -p /nix
-              curl -fL --retry 3 -o /tmp/nix.tar.xz \
-                https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-x86_64-linux.tar.xz
-              tar xJf /tmp/nix.tar.xz --strip-components=1 -C /nix
-              export PATH=/nix/bin:$PATH
+              # installer 要 pty（容器里没有）⇒ 用 script 提供一个
+              curl -fL --retry 3 -o /tmp/nix-install.sh https://nixos.org/nix/install
+              script -qec "sh /tmp/nix-install.sh --no-daemon --yes" /dev/null >/tmp/nix-install.log 2>&1
+              export PATH=/nix/var/nix/profiles/default/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
               nix build .#packages.x86_64-linux.spinip --print-build-logs
@@ -53,14 +53,14 @@ jobs:
           docker run --rm --platform linux/arm64 -v "$PWD:/repo" -w /repo \
             public.ecr.aws/docker/library/debian:12 bash -e -c '
               apt-get update -qq
-              apt-get install -y -qq curl xz-utils ca-certificates git bash
+              apt-get install -y -qq curl xz-utils ca-certificates git bash util-linux
               # 不用 installer（它在容器里要 pty）⇒ 直接摊官方二进制
               export NIX_CONFIG="build-users-group ="
               mkdir -p /nix
-              curl -fL --retry 3 -o /tmp/nix.tar.xz \
-                https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-aarch64-linux.tar.xz
-              tar xJf /tmp/nix.tar.xz --strip-components=1 -C /nix
-              export PATH=/nix/bin:$PATH
+              # installer 要 pty（容器里没有）⇒ 用 script 提供一个
+              curl -fL --retry 3 -o /tmp/nix-install.sh https://nixos.org/nix/install
+              script -qec "sh /tmp/nix-install.sh --no-daemon --yes" /dev/null >/tmp/nix-install.log 2>&1
+              export PATH=/nix/var/nix/profiles/default/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
               nix build .#packages.aarch64-linux.spinip --print-build-logs
