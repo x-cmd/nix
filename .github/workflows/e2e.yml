@@ -26,8 +26,9 @@ jobs:
               # 不用 installer（它在容器里要 pty）⇒ 直接摊官方二进制
               export NIX_CONFIG="build-users-group ="
               mkdir -p /nix
-              curl -L https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-x86_64-linux.tar.xz \
-                | tar xJ --strip-components=1 -C /nix
+              curl -fL --retry 3 -o /tmp/nix.tar.xz \
+                https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-x86_64-linux.tar.xz
+              tar xJf /tmp/nix.tar.xz --strip-components=1 -C /nix
               export PATH=/nix/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
@@ -56,8 +57,9 @@ jobs:
               # 不用 installer（它在容器里要 pty）⇒ 直接摊官方二进制
               export NIX_CONFIG="build-users-group ="
               mkdir -p /nix
-              curl -L https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-aarch64-linux.tar.xz \
-                | tar xJ --strip-components=1 -C /nix
+              curl -fL --retry 3 -o /tmp/nix.tar.xz \
+                https://releases.nixos.org/nix/nix-2.36.1/nix-2.36.1-aarch64-linux.tar.xz
+              tar xJf /tmp/nix.tar.xz --strip-components=1 -C /nix
               export PATH=/nix/bin:$PATH
               export NIX_CONFIG="experimental-features = nix-command flakes
               build-users-group ="
