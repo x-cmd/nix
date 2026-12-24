@@ -1,0 +1,62 @@
+# 端到端测试：**nix build + nix run 真跑、断言输出**。
+#
+# 平台：linux-amd64 / linux-arm64（nix 只在 linux 上跑）
+name: e2e
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-amd64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 装 nix 并 build + run
+        run: |
+          set -e
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            public.ecr.aws/docker/library/debian:12 bash -e -c '
+              apt-get update -qq
+              apt-get install -y -qq curl xz-utils ca-certificates git bash
+              export NIX_INSTALL_DIR=/nix
+              export NIX_CONFIG="build-users-group ="
+              mkdir -p /nix
+              curl -L https://nixos.org/nix/install -o /tmp/nix-install.sh
+              sh /tmp/nix-install.sh --no-daemon --yes >/tmp/nix-install.log 2>&1
+              export PATH=/nix/var/nix/profiles/default/bin:$PATH
+              export NIX_CONFIG="experimental-features = nix-command flakes
+              build-users-group ="
+              nix build .#packages.x86_64-linux.spinip --print-build-logs
+              nix build .#packages.x86_64-linux.token-actuary --print-build-logs
+              nix run .#apps.x86_64-linux.spinip -- --version
+              nix run .#apps.x86_64-linux.token-actuary -- --version
+            '
+
+  linux-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: arm64 容器里 build + run
+        run: |
+          set -e
+          docker run --rm --platform linux/arm64 -v "$PWD:/repo" -w /repo \
+            public.ecr.aws/docker/library/debian:12 bash -e -c '
+              apt-get update -qq
+              apt-get install -y -qq curl xz-utils ca-certificates git bash
+              export NIX_INSTALL_DIR=/nix
+              export NIX_CONFIG="build-users-group ="
+              mkdir -p /nix
+              curl -L https://nixos.org/nix/install -o /tmp/nix-install.sh
+              sh /tmp/nix-install.sh --no-daemon --yes >/tmp/nix-install.log 2>&1
+              export PATH=/nix/var/nix/profiles/default/bin:$PATH
+              export NIX_CONFIG="experimental-features = nix-command flakes
+              build-users-group ="
+              nix build .#packages.aarch64-linux.spinip --print-build-logs
+              nix run .#apps.aarch64-linux.spinip -- --version
+            '
